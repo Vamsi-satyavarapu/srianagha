@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Sri anagha</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="comman.css">
+
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="container register-container">
+
+        <div class="register-header">
+            <h1>Register</h1>
+        </div>
+
+        <div class="register-form-wrapper">
+
+            <form id="register-form" onsubmit="handleRegister(event)">
+
+                <!-- Role Toggle -->
+                <div class="role-toggle-group">
+                    <div class="role-buttons">
+
+                        <button type="button" class="role-btn active" id="btn-user"
+                            onclick="setRole('user')">User</button>
+
+                        <button type="button" class="role-btn" id="btn-admin" onclick="setRole('admin')">Admin</button>
+
+                    </div>
+                </div>
+
+                <input type="hidden" id="role" value="user">
+
+                <!-- First Name -->
+                <div class="form-group">
+                    <input type="text" id="first-name" placeholder="First Name" required>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group">
+                    <input type="text" id="last-name" placeholder="Last Name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+
+                <!-- Admin Passcode -->
+                <div class="form-group" id="admin-passcode-group" style="display:none;">
+                    <input type="password" id="admin-passcode" placeholder="Admin Passcode">
+                </div>
+
+                <button type="submit" class="btn-primary">Register</button>
+
+                <div class="login-link">
+                    <a href="login.html">Already have account? Login</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="script.js"></script>
+    <script src="navbar.js"></script>
+    <script src="footer.js"></script>
+    <script src="comman.js"></script>
+    <script src="register.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Sri Anagha Atreyapuram Putharekulu </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="comman.css">
+</head>
+
+<body>
+
+
+
+<!-- Navigation -->
+<div id="navbar-placeholder"></div>
+
+<!-- Main Content -->
+<main class="container wishlist-container">
+
+    <div class="wishlist-header">
+        <h1>My Wishlist</h1>
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class='bx bx-chevron-right'></i>
+            <span>Wishlist</span>
+        </div>
+    </div>
+
+    <!-- Wishlist Items -->
+    <div id="wishlist-grid" class="wishlist-list">
+
+        <!-- Example Wishlist Item -->
+
+        <div class="wishlist-item">
+
+            <button class="btn-remove-wishlist">
+                <i class='bx bx-trash'></i>
+            </button>
+
+            <div class="wishlist-image">
+                <img src="images/product.jpg" alt="Sugar Free Dry Fruits Box">
+            </div>
+
+            <div class="wishlist-details">
+
+                <p class="product-category">DRY FRUIT SPECIALS</p>
+
+                <h3 class="product-title">
+                    Sugar Free Dry Fruits Box
+                </h3>
+
+                <p class="wishlist-price">₹599.00</p>
+
+                <button class="btn-cart">
+                    Add To Cart
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" style="display:none;">
+            <i class='bx bx-heart'></i>
+            <p>Your wishlist is empty.</p>
+            <a href="shop.html" class="btn-primary">Start Shopping</a>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+
+<script src="navbar.js"></script>
+<script src="data.js"></script>
+<script src="footer.js"></script>
+<script src="wishlist.js"></script>
+<script src="comman.js"></script>
+   
+
+</body>
+</html>

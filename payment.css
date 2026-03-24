@@ -1,0 +1,472 @@
+/* CSS Variables */
+:root {
+    --primary-color: #5D4037;
+    --accent-color: #D4AF37;
+    --background-color: #FFFDF5;
+    --text-color: #333333;
+    --light-text: #666666;
+    --border-color: #E0E0E0;
+    --white: #FFFFFF;
+    --success: #FF4500;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+.qr-img {
+    width: 50px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Payment Page Styles */
+
+.checkout-container {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* Left Column: Form */
+.checkout-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.checkout-step {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #5D4037;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+/* Payment Options */
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-option:hover {
+    background-color: #fafafa;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #D4AF37;
+    transform: scale(1.2);
+}
+
+.payment-option input[type="radio"]:checked+.option-content {
+    color: #5D4037;
+}
+
+.option-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.option-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.option-desc {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.payment-option i {
+    font-size: 1.5rem;
+    color: #D4AF37;
+}
+
+
+/* Order Summary */
+
+.summary-card {
+    background: #fff8e8;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* items list */
+
+.checkout-items-list {
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* item row */
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* product image */
+
+.checkout-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* product details */
+
+.checkout-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-item-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.3;
+}
+
+.checkout-item-meta {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 3px;
+}
+
+/* price */
+
+.checkout-item-price {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #5D4037;
+    min-width: 70px;
+    text-align: right;
+}
+
+/* summary rows */
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.summary-row.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* divider */
+
+.summary-divider {
+    height: 1px;
+    background: #ddd;
+    margin: 14px 0;
+}
+
+/* scrollbar */
+
+.checkout-items-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.checkout-items-list::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 10px;
+}
+
+
+/* Order Summary Details */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.summary-row.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    margin-top: 1rem;
+}
+
+.summary-divider {
+    height: 1px;
+    background-color: #E0E0E0;
+    margin: 1.2rem 0;
+}
+
+.free-shipping {
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #FF4500;
+    /* Success Green */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 1rem;
+    box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+}
+
+.place-order-btn:hover {
+    background-color: #FF4500;
+}
+
+.security-badges {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #FF4500;
+    margin-bottom: 1rem;
+}
+
+.order-id {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 1.5rem 0;
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #5D4037;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #3E2723;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .order-summary-section {
+        margin-bottom: 2rem;
+        order: -1;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .payment-option {
+        flex-wrap: wrap;       /* Allows the scanner and text to wrap on small screens */
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .payment-option p {
+        width: 100%;           /* Forces the 'Sri Anagha Event' text to go to the next line */
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .payment-option img {
+        width: 100px;          /* Ensure the QR code is nicely sized */
+        margin: 10px auto;
+    }
+}

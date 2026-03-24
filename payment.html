@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sri AnaghaAtreyapuram Putharekulu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="comman.css">
+</head>
+<body>
+
+    <!-- Navigation Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="container checkout-container">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-layout">
+            <!-- Left Column: Shipping & Payment Form -->
+            <div class="checkout-form-section">
+
+                <!-- Shipping Details -->
+                <section class="checkout-step">
+                    <h2 class="step-title"><i class='bx bx-map'></i> Shipping Details</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder=" ">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required placeholder=" ">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" required placeholder=" ">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required placeholder=" ">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required placeholder=" ">
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">Pincode</label>
+                                <input type="text" id="zip" required placeholder=" ">
+                            </div>
+                        </div>
+                    <!-- Moved closing form tag to end of section -->
+
+                </section>
+
+                <!-- Payment Method -->
+                <section class="checkout-step">
+                    <h2 class="step-title"><i class='bx bx-credit-card'></i> Payment Method</h2>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="upi" checked>
+                            <div class="option-content">
+                                <span class="option-name">UPI / QR Code</span>
+                                <span class="option-desc">GooglePay, PhonePe, Paytm</span>
+                            </div>
+                            <img src="images/scanner.png" alt="">
+                            <i class='bx bx-qr'></i>
+                            <p>Sri Anagha Event <br>Management <br>pvt ltd</p>
+                        </label>
+
+                        <!-- <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <div class="option-content">
+                                <span class="option-name">Credit / Debit Card</span>
+                                <span class="option-desc">Visa, Mastercard, Rupay</span>
+                            </div>
+                            <i class='bx bx-credit-card-front'></i>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod">
+                            <div class="option-content">
+                                <span class="option-name">Cash on Delivery</span>
+                                <span class="option-desc">Pay when you receive</span>
+                            </div>
+                            <i class='bx bx-money'></i>
+                        </label> -->
+                    </div>
+                </section>
+
+                <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary-section">
+                <div class="summary-card">
+                    <h2>Order Summary</h2>
+                    <div id="checkout-items-list" class="checkout-items-list">
+                        <!-- Items injected via JS -->
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span class="free-shipping">FREE</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="checkout-total">Rs. 0.00</span>
+                    </div>
+
+                    <div class="security-badges">
+                        <span><i class='bx bx-lock-alt'></i> Secure Checkout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal (Hidden by default) -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <i class='bx bxs-check-circle success-icon'></i>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with Anagha. Your Putharekulu will be with you shortly.</p>
+            
+            <div class="modal-order-details" style="text-align: left; background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Order ID:</strong> <span id="modal-order-id">#12345</span></p>
+                <p><strong>Name:</strong> <span id="modal-customer-name"></span></p>
+                <p><strong>Phone:</strong> <span id="modal-customer-phone"></span></p>
+                <p><strong>Address:</strong> <span id="modal-customer-address"></span></p>
+                <p><strong>Payment Method:</strong> <span id="modal-payment-method" style="text-transform: uppercase;"></span></p>
+                <p><strong>Total Amount:</strong> <span id="modal-total-amount" style="font-weight: bold; color: green;"></span></p>
+            </div>
+            <p>Please share the receipt to our WhatsApp</p>
+            <a href="https://wa.me/message/5J5P22RY5YSRM1" target="_blank"
+            style="display:inline-block;background:#25D366;color:white;
+            padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold;">
+            Chat on WhatsApp
+            </a>
+
+            <button onclick="window.location.href='index.html'" class="btn-primary">Return to Home</button>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script src="navbar.js"></script>
+    <script src="data.js"></script>
+    <script src="footer.js"></script>
+
+    <script src="payment.js"></script>
+    <script src="comman.js"></script>
+</body>
+
+</html>

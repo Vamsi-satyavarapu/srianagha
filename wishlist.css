@@ -1,0 +1,175 @@
+/* Wishlist Layout */
+
+.wishlist-list{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* Wishlist Item */
+
+.wishlist-item{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    position:relative;
+}
+
+/* Image */
+
+.wishlist-image{
+    width:200px;
+    flex-shrink:0;
+}
+
+.wishlist-image img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Details */
+
+.wishlist-details{
+    flex:1;
+}
+
+.product-category{
+    font-size:13px;
+    color:#777;
+    margin-bottom:5px;
+}
+
+.product-title{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.wishlist-price{
+    font-size:18px;
+    color:#ff5a1f;
+    margin-bottom:15px;
+}
+
+/* Add to cart button */
+
+.btn-cart{
+    padding:10px 20px;
+    background:#D4AF37;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.btn-remove-wishlist:hover {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+/* Row Layout Override for Wishlist */
+.wishlist-container .product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.wishlist-container .product-card {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    position: relative;
+    text-align: left;
+}
+
+.wishlist-container .product-card:hover {
+    transform: none; /* remove lift effect */
+    box-shadow: var(--shadow-hover);
+}
+
+.wishlist-container .card-image {
+    flex: 0 0 150px;
+    margin-right: 25px;
+}
+
+.wishlist-container .card-image img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.wishlist-container .card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+}
+
+.wishlist-container .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.wishlist-container .card-price {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.wishlist-container .card-actions {
+    margin-top: auto;
+    width: auto;
+    align-self: flex-start;
+}
+
+/* Remove button */
+
+.btn-remove-wishlist{
+    position:absolute;
+    top:10px;
+    right:10px;
+    border:none;
+    background:white;
+    border-radius:50%;
+    width:30px;
+    height:30px;
+    cursor:pointer;
+    color:green;
+}
+
+/* Empty State Styling */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow, 0 4px 10px rgba(0,0,0,0.05));
+    margin: 40px auto;
+    max-width: 600px;
+    width: 100%;
+}
+
+.empty-state i {
+    font-size: 64px;
+    color: #ccc;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.empty-state p {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.wishlist-container {
+    min-height: 50vh;
+}

@@ -1,0 +1,118 @@
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+  margin: 0;
+}
+
+/* Title */
+.orders-title {
+  text-align: center;
+  margin-top: 100px; /* navbar gap */
+}
+
+/* Container */
+.orders-container {
+  width: 85%;
+  margin: 30px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Table */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th {
+  background: #ff6600;
+  color: white;
+  padding: 12px;
+}
+
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.orders-table tr:hover {
+  background: #fafafa;
+}
+
+/* Tracking */
+.tracking-container {
+  position: relative;
+  margin-top: 20px;
+  height: 100px;
+}
+
+.truck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  transition: 0.5s;
+}
+
+.tracking-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  position: relative;
+}
+
+.tracking-steps::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ddd;
+}
+
+.step {
+  text-align: center;
+  width: 25%;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  background: #ddd;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.step.active .dot {
+  background: #ff6600;
+}
+
+.step p {
+  font-size: 14px;
+  color: #ff6600;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .orders-container { 
+    width: 95%; 
+    padding: 15px; 
+    margin-top: 20px;
+  }
+  .orders-table { 
+    display: block; 
+    overflow-x: auto; 
+    white-space: nowrap; 
+  }
+  .tracking-steps { 
+    margin-top: 30px; 
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+  .step { 
+    width: auto; 
+    padding: 0 10px;
+  }
+}
